@@ -1,0 +1,21 @@
+{
+  "name": "first-law",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm --prefix apps/web run dev",
+    "dev:server": "npm --prefix apps/server run dev",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:web\"",
+    "build": "npm --prefix apps/server run build && npm --prefix apps/web run build",
+    "lint": "npm --prefix apps/server run lint && npm --prefix apps/web run lint && npm --prefix packages/types run lint",
+    "test": "npm --prefix apps/server run test && npm --prefix apps/web run test && npm --prefix packages/types run test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}
+
